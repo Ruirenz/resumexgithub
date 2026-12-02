@@ -132,6 +132,14 @@ filterButtons.forEach(function (btn) {
   });
 });
 
+const requestedFilter = new URLSearchParams(location.search).get("filter");
+if (requestedFilter) {
+  const requestedButton = Array.from(filterButtons).find(function (btn) {
+    return btn.dataset.filter === requestedFilter;
+  });
+  if (requestedButton) requestedButton.click();
+}
+
 // ===== 11. Project modal (Projects page) =====
 const modal = document.getElementById("modal");
 if (modal) {
